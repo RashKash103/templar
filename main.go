@@ -56,6 +56,10 @@ func getFileInput(data *map[string]any) error {
 		if d.IsDir() { // Skip directories
 			return nil
 		}
+		// Return nil for non-JSON/YAML files
+		if !(strings.HasSuffix(path, ".json") || strings.HasSuffix(path, ".yaml") || strings.HasSuffix(path, ".yml")) {
+			return nil
+		}
 
 		// Read file content
 		content, err := fs.ReadFile(filesystem, path)
